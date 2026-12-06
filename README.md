@@ -81,6 +81,10 @@ data/        dataset notes and download scripts (audio itself is not committed)
 
 This is a hackathon prototype. The pipeline above is our design; components are being built during the event. Impact claims are qualitative until measured in a pilot.
 
+## Pitch deck
+
+[GrainEar Hack4Hack pitch deck (PDF)](GrainEar_Hack4Hack.pdf)
+
 ## Team
 
 - Mahashree A
