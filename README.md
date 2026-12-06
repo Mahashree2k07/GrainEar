@@ -83,8 +83,8 @@ This is a hackathon prototype. The pipeline above is our design; components are 
 
 ## Team
 
-- [Name 1] (team lead) - deep learning, MongoDB, web development
-- [Name 2] - [role]
+- Mahashree A (team lead) - deep learning, MongoDB, web development
+- Aishwarya S - [role]
 
 Built for [Hack4Hack](https://hack4hack.com), AgriTech track.
 
