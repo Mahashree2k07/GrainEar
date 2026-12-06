@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GrainEar - Hear the insects before they eat the harvest</title>
+<meta name="description" content="GrainEar: low-cost acoustic detection of insects in stored grain, with local-language alerts for small farmers. A Hack4Hack hackathon prototype.">
+<style>
+  :root {
+    --bg: #0f1a12;
+    --bg-soft: #16241a;
+    --card: #1b2c20;
+    --grain: #e8b54a;
+    --grain-soft: #f5d78e;
+    --leaf: #6fc784;
+    --text: #eef3ec;
+    --muted: #a9b8ab;
+    --line: rgba(255,255,255,0.09);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  header {
+    padding: 88px 0 64px;
+    text-align: center;
+    background:
+      radial-gradient(600px 300px at 50% -80px, rgba(232,181,74,0.16), transparent 70%),
+      var(--bg);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--grain-soft);
+    border: 1px solid rgba(232,181,74,0.35);
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-bottom: 22px;
+  }
+  h1 {
+    font-size: clamp(40px, 9vw, 64px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  h1 .ear { color: var(--grain); }
+  .pitch {
+    margin: 18px auto 0;
+    max-width: 34em;
+    font-size: clamp(17px, 4.4vw, 20px);
+    color: var(--muted);
+  }
+  .cta-row { margin-top: 30px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: 600;
+    font-size: 15px;
+    text-decoration: none;
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--grain); color: #231a05; }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); background: rgba(255,255,255,0.04); }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 10px;
+  }
+  h2 { font-size: clamp(24px, 6vw, 32px); font-weight: 750; letter-spacing: -0.01em; margin-bottom: 14px; }
+  p { color: var(--muted); margin-bottom: 14px; }
+  p strong, li strong { color: var(--text); font-weight: 600; }
+
+  .cards { display: grid; gap: 12px; margin-top: 20px; }
+  @media (min-width: 600px) { .cards { grid-template-columns: 1fr 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .card h3 { font-size: 16px; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14.5px; margin-bottom: 0; }
+
+  /* Steps */
+  .steps { margin-top: 20px; display: grid; gap: 12px; }
+  @media (min-width: 600px) { .steps { grid-template-columns: repeat(3, 1fr); } }
+  .step {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    position: relative;
+  }
+  .step .num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: rgba(232,181,74,0.15);
+    color: var(--grain-soft);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .step h3 { font-size: 16px; margin-bottom: 6px; }
+  .step p { font-size: 14.5px; margin-bottom: 0; }
+  .note {
+    margin-top: 18px;
+    font-size: 14px;
+    color: var(--muted);
+    border-left: 3px solid rgba(111,199,132,0.5);
+    padding: 4px 0 4px 14px;
+  }
+
+  /* Tech stack table */
+  table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 15px; }
+  th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--grain-soft); font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
+  td:first-child { color: var(--muted); white-space: nowrap; font-weight: 600; }
+
+  /* Datasets */
+  .dataset {
+    display: block;
+    text-decoration: none;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    margin-top: 14px;
+    transition: border-color 0.15s ease;
+  }
+  .dataset:hover { border-color: rgba(232,181,74,0.5); }
+  .dataset h3 { color: var(--text); font-size: 16px; margin-bottom: 6px; }
+  .dataset h3 .arrow { color: var(--grain); }
+  .dataset p { font-size: 14.5px; margin-bottom: 0; }
+
+  /* Honesty strip */
+  .honesty {
+    background: rgba(232,181,74,0.07);
+    border: 1px solid rgba(232,181,74,0.25);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-top: 24px;
+    font-size: 14.5px;
+    color: var(--grain-soft);
+  }
+
+  /* Team */
+  .team { display: grid; gap: 12px; margin-top: 20px; }
+  @media (min-width: 600px) { .team { grid-template-columns: 1fr 1fr; } }
+  .member {
+    background: var(--bg-soft);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+  }
+  .avatar {
+    width: 52px; height: 52px;
+    margin: 0 auto 10px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--grain), var(--leaf));
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; color: #101a12; font-size: 18px;
+  }
+  .member h3 { font-size: 16px; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 36px 0 48px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer a { color: var(--grain-soft); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <span class="badge">Hack4Hack &middot; AgriTech prototype</span>
+    <h1>Grain<span class="ear">Ear</span></h1>
+    <p class="pitch">A cheap microphone listens to stored grain and hears insect feeding before the damage spreads, so a small farmer gets an alert in time to act.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://github.com/Mahashree2k07/GrainEar">View on GitHub</a>
+      <a class="btn btn-ghost" href="#how">How it works</a>
+    </div>
+  </div>
+</header>
+
+<section id="problem">
+  <div class="wrap">
+    <p class="kicker">The problem</p>
+    <h2>Hidden insects, spoiled grain</h2>
+    <p>Insects such as weevils feed <strong>inside</strong> the grain kernel. By the time a farmer notices, the damage is done. Much grain in India is held in home stores and village godowns with no monitoring at all, and late detection means more spoiled grain, lower sale value and less food saved.</p>
+    <p>Acoustic insect detection is not new: USDA ARS patented a system in the 1990s and commercial acoustic systems exist today. But they use specialised sensors built for large warehouses and terminals, so they cost too much for a small farmer.</p>
+    <div class="cards">
+      <div class="card">
+        <h3>Manual inspection</h3>
+        <p>Slow, needs a trained eye, and only checks a small part of the stock.</p>
+      </div>
+      <div class="card">
+        <h3>Scheduled fumigation</h3>
+        <p>Treats grain whether or not insects are present. It costs money and can be misused.</p>
+      </div>
+      <div class="card">
+        <h3>Specialised sensors</h3>
+        <p>Accurate, but costly and designed for big facilities, not village storage.</p>
+      </div>
+      <div class="card">
+        <h3>The gap</h3>
+        <p>An affordable, always-on check that a small farmer can actually use.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <p class="kicker">Our solution</p>
+    <h2>How GrainEar works</h2>
+    <p>A small microphone sensor sits in the grain store and listens for insect feeding sounds. A sound classifier tells insect activity apart from background noise, and the farmer gets an alert before the infestation spreads.</p>
+    <div class="steps">
+      <div class="step">
+        <span class="num">1</span>
+        <h3>Listen</h3>
+        <p>A cheap ESP32 and MEMS microphone (or an old phone) records short clips of the grain store.</p>
+      </div>
+      <div class="step">
+        <span class="num">2</span>
+        <h3>Detect</h3>
+        <p>A small CNN on mel spectrograms flags insect feeding sounds. Repeated detections in a window raise an alert, so one stray noise does not trigger a false alarm.</p>
+      </div>
+      <div class="step">
+        <span class="num">3</span>
+        <h3>Alert</h3>
+        <p>A WhatsApp or SMS alert in the local language, plus a simple dashboard.</p>
+      </div>
+    </div>
+    <p class="note"><strong>Our difference:</strong> low-cost and mic-based instead of specialised sensors, built for small farmers and village godowns, with alerts in the local language.</p>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <p class="kicker">Under the hood</p>
+    <h2>Tech stack</h2>
+    <table>
+      <tr><th>Part</th><th>Choice</th></tr>
+      <tr><td>Hardware</td><td>ESP32 + MEMS microphone (or an old phone)</td></tr>
+      <tr><td>AI</td><td>Python, PyTorch or TensorFlow, librosa for mel spectrograms</td></tr>
+      <tr><td>Backend</td><td>Node.js or FastAPI REST API</td></tr>
+      <tr><td>Database</td><td>MongoDB time series collections</td></tr>
+      <tr><td>Frontend</td><td>React dashboard</td></tr>
+      <tr><td>Alerts</td><td>WhatsApp or SMS via a messaging API, local-language text</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="data">
+  <div class="wrap">
+    <p class="kicker">Training data</p>
+    <h2>Open datasets we build on</h2>
+    <p>We train and validate on published stored-product insect audio, plus our own recordings with added noise.</p>
+    <a class="dataset" href="https://github.com/cbalingbing/Rice-Acoustic-Sensor">
+      <h3>IRRI Rice Acoustic Sensor dataset <span class="arrow">&rarr;</span></h3>
+      <p>12,960 ten-second recordings of three rice storage pests, captured with an inexpensive MEMS microphone (Balingbing et al., 2024).</p>
+    </a>
+    <a class="dataset" href="https://www.ars.usda.gov/southeast-area/gainesville-fl/cmave/insect-behavior-and-biocontrol-research/people/richard-mankin/sound-library/">
+      <h3>USDA ARS Bug Bytes sound library <span class="arrow">&rarr;</span></h3>
+      <p>Digitized insect feeding and movement sounds, including stored-product pests. Public domain.</p>
+    </a>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap">
+    <p class="kicker">Where we are</p>
+    <h2>An honest prototype</h2>
+    <p>GrainEar is a hackathon project, built during Hack4Hack. The pipeline described here is our working design; components are being built during the event. We claim no accuracy figure until we measure it ourselves, and impact claims stay qualitative until a real pilot.</p>
+    <div class="honesty">Main risk we are testing: background noise in real grain stores. We plan to test with fan, rain and people noise, and tune the alert threshold on real recordings.</div>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <p class="kicker">Team</p>
+    <h2>Who is building this</h2>
+    <div class="team">
+      <div class="member">
+        <div class="avatar">MA</div>
+        <h3>Mahashree A</h3>
+      </div>
+      <div class="member">
+        <div class="avatar">AS</div>
+        <h3>Aishwarya S</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Built for <a href="https://hack4hack.com">Hack4Hack</a>, AgriTech track &middot; <a href="https://github.com/Mahashree2k07/GrainEar">github.com/Mahashree2k07/GrainEar</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
